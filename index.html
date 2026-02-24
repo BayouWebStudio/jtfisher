@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JT Fisher and Co - Crystal & Gemstone Dealer</title>
+    <title>JT Fisher and Co - Crystals • Carvings • Handcrafted Jewelry</title>
     <style>
         * {
             margin: 0;
@@ -11,57 +11,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Georgia', serif;
             background-color: #1a0a2e;
             color: #ffffff;
             line-height: 1.6;
-            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(26, 10, 46, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #d4af37;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #ffffff;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #9b59b6;
         }
 
         /* Hero Section */
@@ -71,9 +36,8 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 100%);
             position: relative;
-            overflow: hidden;
+            background: radial-gradient(circle at center, #2d1b56 0%, #1a0a2e 70%);
         }
 
         .hero::before {
@@ -83,394 +47,396 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0%" stop-color="%23d4af37" stop-opacity="0.1"/><stop offset="100%" stop-color="%239b59b6" stop-opacity="0.05"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23g)"/><circle cx="80" cy="40" r="1.5" fill="url(%23g)"/><circle cx="40" cy="70" r="1" fill="url(%23g)"/><circle cx="90" cy="90" r="2.5" fill="url(%23g)"/><circle cx="10" cy="60" r="1.2" fill="url(%23g)"/></svg>') repeat;
-            opacity: 0.3;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ffffff" opacity="0.3"/><circle cx="80" cy="80" r="1" fill="%23d4af37" opacity="0.4"/><circle cx="50" cy="30" r="0.5" fill="%239b59b6" opacity="0.5"/><circle cx="30" cy="70" r="0.8" fill="%23ffffff" opacity="0.2"/><circle cx="70" cy="20" r="1.2" fill="%23d4af37" opacity="0.3"/></svg>') repeat;
+            pointer-events: none;
+            animation: sparkle 20s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
         }
 
         .hero-content {
-            position: relative;
             z-index: 2;
+            position: relative;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: bold;
             margin-bottom: 1rem;
-            color: #d4af37;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-shadow: 2px 2px 10px rgba(155, 89, 182, 0.5);
+            background: linear-gradient(45deg, #ffffff, #d4af37, #9b59b6);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 8s ease-in-out infinite;
         }
 
-        .hero .tagline {
-            font-size: 1.5rem;
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #d4af37;
             margin-bottom: 2rem;
-            color: #9b59b6;
+            font-style: italic;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 1rem 2rem;
             background: linear-gradient(45deg, #9b59b6, #d4af37);
             color: white;
             text-decoration: none;
+            padding: 15px 30px;
             border-radius: 50px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1.1rem;
             font-weight: bold;
+            transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(155, 89, 182, 0.3);
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(155, 89, 182, 0.3);
+            box-shadow: 0 8px 30px rgba(155, 89, 182, 0.5);
         }
 
         /* Section Styles */
-        .section {
-            padding: 5rem 0;
+        section {
+            padding: 80px 0;
         }
 
-        .section h2 {
+        .section-title {
             text-align: center;
-            font-size: 2.5rem;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
             margin-bottom: 3rem;
             color: #d4af37;
+            text-shadow: 1px 1px 5px rgba(212, 175, 55, 0.3);
         }
 
         /* About Section */
         .about {
-            background: #1f0e3a;
+            background: linear-gradient(135deg, #16051f 0%, #1a0a2e 100%);
         }
 
         .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #9b59b6, #d4af37);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
+            text-align: center;
+            max-width: 800px;
             margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
         }
 
-        .about-text {
-            font-size: 1.1rem;
+        .about-content p {
+            margin-bottom: 1.5rem;
         }
 
-        .about-text h3 {
+        .highlight {
             color: #9b59b6;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
+            font-weight: bold;
         }
 
-        /* Products Section */
-        .products {
+        /* Collections Section */
+        .collections {
             background: #1a0a2e;
         }
 
-        .product-grid {
+        .collections-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 30px;
             margin-top: 3rem;
         }
 
-        .product-card {
-            background: #2d1b69;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .collection-card {
+            background: linear-gradient(135deg, #2d1b56 0%, #1a0a2e 100%);
             border: 2px solid transparent;
+            background-clip: padding-box;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .product-card:hover {
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #9b59b6, #d4af37, #9b59b6);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .collection-card:hover::before {
+            opacity: 1;
+        }
+
+        .collection-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 20px 40px rgba(155, 89, 182, 0.2);
-            border-color: #9b59b6;
         }
 
-        .product-icon {
+        .collection-icon {
             font-size: 3rem;
             margin-bottom: 1rem;
+            display: block;
         }
 
-        .product-card h3 {
+        .collection-card h3 {
             color: #d4af37;
+            font-size: 1.5rem;
             margin-bottom: 1rem;
-            font-size: 1.3rem;
         }
 
-        /* Testimonials Section */
-        .testimonials {
-            background: #1f0e3a;
+        .collection-card p {
+            color: #cccccc;
+            line-height: 1.6;
         }
 
-        .testimonial-grid {
+        /* Why Choose Us Section */
+        .why-choose {
+            background: linear-gradient(135deg, #16051f 0%, #2d1b56 100%);
+        }
+
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
             margin-top: 3rem;
         }
 
-        .testimonial {
-            background: #2d1b69;
-            padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid #d4af37;
+        .feature {
+            text-align: center;
+            padding: 20px;
         }
 
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-author {
+        .feature h4 {
             color: #9b59b6;
-            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #cccccc;
         }
 
         /* Contact Section */
         .contact {
             background: #1a0a2e;
-        }
-
-        .contact-content {
             text-align: center;
         }
 
         .contact-links {
             display: flex;
             justify-content: center;
-            gap: 3rem;
-            margin: 3rem 0;
+            gap: 30px;
+            margin-top: 3rem;
+            flex-wrap: wrap;
         }
 
         .contact-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: inline-block;
+            background: linear-gradient(45deg, #9b59b6, #d4af37);
+            color: white;
             text-decoration: none;
-            color: #ffffff;
-            transition: transform 0.3s ease;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 180px;
         }
 
         .contact-link:hover {
-            transform: translateY(-5px);
-            color: #d4af37;
-        }
-
-        .contact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            color: #9b59b6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4);
         }
 
         /* Footer */
-        footer {
-            background: #0f051a;
-            padding: 2rem 0;
+        .footer {
+            background: #16051f;
             text-align: center;
-            border-top: 1px solid #9b59b6;
+            padding: 40px 0;
+            border-top: 1px solid #2d1b56;
         }
 
-        /* Mobile Responsive */
+        .footer p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #9b59b6;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 3rem;
             }
-
-            .hero .tagline {
+            
+            .hero-subtitle {
                 font-size: 1.2rem;
             }
-
-            .nav-links {
-                display: none;
-            }
-
-            .about-content {
+            
+            .collections-grid {
                 grid-template-columns: 1fr;
-                text-align: center;
+                gap: 20px;
             }
-
+            
             .contact-links {
                 flex-direction: column;
-                gap: 2rem;
+                align-items: center;
             }
-
-            .section h2 {
-                font-size: 2rem;
+            
+            section {
+                padding: 60px 0;
             }
         }
 
-        .crystal-animation {
-            animation: pulse 2s infinite;
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.8; }
-            50% { opacity: 1; }
-            100% { opacity: 0.8; }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav class="container">
-            <div class="logo">JT Fisher & Co</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <section class="hero">
         <div class="hero-content">
-            <h1>JT Fisher & Co</h1>
-            <p class="tagline">Mystical Crystals • Sacred Stones • Ancient Wisdom</p>
+            <h1>JT FISHER AND CO</h1>
+            <p class="hero-subtitle">Crystals • Carvings • Handcrafted Jewelry</p>
             <a href="#contact" class="cta-button">Shop on Instagram</a>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section about">
+    <section class="about" id="about">
         <div class="container">
-            <h2>About JT Fisher</h2>
-            <div class="about-content">
-                <div class="about-image crystal-animation">
-                    🔮
-                </div>
-                <div class="about-text">
-                    <h3>Master Craftsman & Energy Healer</h3>
-                    <p>Welcome to JT Fisher & Co, where ancient wisdom meets modern craftsmanship. Based in the vibrant Philadelphia area, JT Fisher is a renowned crystal and gemstone dealer with a deep passion for the metaphysical properties of Earth's treasures.</p>
-                    
-                    <p>As a certified Gendai Reiki Master and dedicated Qi Gong Practitioner, JT brings a unique spiritual perspective to every piece in our collection. Whether you're seeking raw specimens for their natural beauty, carved figurines for meditation, or handcrafted jewelry for daily inspiration, each item is carefully selected for its quality and energetic properties.</p>
-                    
-                    <p>From gem shows across the country to our thriving Instagram community, JT Fisher & Co has become a trusted name among crystal enthusiasts, collectors, and spiritual seekers alike.</p>
-                </div>
+            <h2 class="section-title fade-in">About JT Fisher</h2>
+            <div class="about-content fade-in">
+                <p>Welcome to the mystical world of <span class="highlight">JT Fisher and Co</span>, where ancient wisdom meets modern craftsmanship. I'm JT Fisher, a passionate <span class="highlight">Gendai Reiki Master</span>, <span class="highlight">Qi Gong Practitioner</span>, and <span class="highlight">Carving Purveyor</span> based in the Philadelphia area.</p>
+                
+                <p>For years, I've dedicated my life to sourcing the finest crystals and gemstones from around the world, attending gem shows nationwide to handpick each specimen for its unique energy and beauty. As an <span class="highlight">artisan jeweler</span> and <span class="highlight">gem dealer</span>, I combine my spiritual practice with my craft to bring you truly exceptional pieces.</p>
+                
+                <p>Every crystal in my collection is carefully selected and energy-cleared, ensuring you receive not just a beautiful specimen, but a powerful tool for your spiritual journey.</p>
             </div>
         </div>
     </section>
 
-    <!-- Products Section -->
-    <section id="products" class="section products">
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
         <div class="container">
-            <h2>Our Collections</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-icon">💎</div>
+            <h2 class="section-title fade-in">Our Collections</h2>
+            <div class="collections-grid">
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">💎</span>
                     <h3>Raw Specimens</h3>
-                    <p>Discover the natural beauty of uncut crystals and minerals. From amethyst clusters to quartz formations, each piece showcases Earth's incredible artistry in its purest form.</p>
+                    <p>Authentic raw crystals and minerals in their natural state, each piece unique and powerful, sourced directly from trusted mines worldwide.</p>
                 </div>
                 
-                <div class="product-card">
-                    <div class="product-icon">🐉</div>
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">💀</span>
                     <h3>Carved Figurines</h3>
-                    <p>Exquisite hand-carved gemstone sculptures including mystical dragons, crystal skulls, and peaceful buddhas. Each piece is a unique work of art with powerful symbolic meaning.</p>
+                    <p>Exquisite hand-carved crystal skulls, dragons, buddhas, and mystical figurines, each piece meticulously crafted by master artisans.</p>
                 </div>
                 
-                <div class="product-card">
-                    <div class="product-icon">🌟</div>
-                    <h3>Moldavite Collection</h3>
-                    <p>Rare and authentic moldavite specimens from the Czech Republic. These otherworldly green gems are prized for their transformational energy and cosmic origins.</p>
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">🟢</span>
+                    <h3>Moldavite</h3>
+                    <p>Rare and powerful moldavite specimens from the Czech Republic, perfect for transformation and spiritual awakening.</p>
                 </div>
                 
-                <div class="product-card">
-                    <div class="product-icon">✨</div>
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">📿</span>
                     <h3>Handcrafted Jewelry</h3>
-                    <p>Beautiful wire-wrapped jewelry pieces that combine traditional techniques with contemporary style. Each piece is lovingly crafted to showcase the natural beauty of gemstones.</p>
+                    <p>Wire-wrapped jewelry and custom pieces, each designed to enhance your personal energy and showcase the natural beauty of crystals.</p>
                 </div>
                 
-                <div class="product-card">
-                    <div class="product-icon">🔮</div>
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">🔮</span>
                     <h3>Crystal Spheres</h3>
-                    <p>Perfect crystal spheres for meditation, scrying, and energy work. Available in various stones including rose quartz, obsidian, labradorite, and more.</p>
+                    <p>Perfect crystal spheres for meditation, scrying, and energy work, each sphere carefully selected for clarity and energy.</p>
                 </div>
                 
-                <div class="product-card">
-                    <div class="product-icon">🎨</div>
+                <div class="collection-card fade-in">
+                    <span class="collection-icon">✨</span>
                     <h3>Custom Pieces</h3>
-                    <p>Commission unique pieces tailored to your specific needs. From personalized wire wraps to custom carvings, we bring your crystal visions to life.</p>
+                    <p>Bespoke crystal arrangements and custom jewelry pieces, designed specifically for your unique spiritual journey and aesthetic preferences.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="section testimonials">
+    <!-- Why Choose Us Section -->
+    <section class="why-choose" id="why-choose">
         <div class="container">
-            <h2>What Our Customers Say</h2>
-            <div class="testimonial-grid">
-                <div class="testimonial">
-                    <p class="testimonial-text">"JT's knowledge of crystals is incredible! The moldavite piece I purchased has become my most treasured crystal. The energy is exactly what I was looking for in my spiritual practice."</p>
-                    <p class="testimonial-author">- Sarah M., Crystal Collector</p>
+            <h2 class="section-title fade-in">Why Choose JT Fisher and Co</h2>
+            <div class="features-grid">
+                <div class="feature fade-in">
+                    <h4>Handpicked Specimens</h4>
+                    <p>Every crystal is personally selected at gem shows nationwide, ensuring exceptional quality and energy.</p>
                 </div>
                 
-                <div class="testimonial">
-                    <p class="testimonial-text">"The wire-wrapped pendant JT created for me is absolutely stunning. The craftsmanship is top-notch and I get compliments everywhere I go. It's both beautiful and meaningful."</p>
-                    <p class="testimonial-author">- Michael R., Jewelry Enthusiast</p>
+                <div class="feature fade-in">
+                    <h4>Artisan Quality</h4>
+                    <p>Master craftsmanship meets spiritual practice in every piece we create and curate.</p>
                 </div>
                 
-                <div class="testimonial">
-                    <p class="testimonial-text">"I've been following JT Fisher & Co on Instagram for over a year. The quality of crystals is consistently excellent, and JT's expertise really shows. Highly recommended!"</p>
-                    <p class="testimonial-author">- Lisa K., Reiki Practitioner</p>
+                <div class="feature fade-in">
+                    <h4>Energy-Cleared Crystals</h4>
+                    <p>All crystals are cleansed and blessed using Reiki and traditional energy clearing methods.</p>
+                </div>
+                
+                <div class="feature fade-in">
+                    <h4>Worldwide Shipping</h4>
+                    <p>Share the magic globally with secure, carefully packaged shipping to anywhere in the world.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section contact">
+    <section class="contact" id="contact">
         <div class="container">
-            <h2>Connect With Us</h2>
-            <div class="contact-content">
-                <p>Ready to discover your perfect crystal companion? Reach out to us through Instagram or WhatsApp to explore our current collection and discuss custom pieces.</p>
-                
-                <div class="contact-links">
-                    <a href="https://instagram.com/jtfisherandco" target="_blank" class="contact-link">
-                        <div class="contact-icon">📱</div>
-                        <h3>Instagram</h3>
-                        <p>@jtfisherandco</p>
-                        <p>6K followers • 116 posts</p>
-                    </a>
-                    
-                    <a href="https://wa.me/12155551234" target="_blank" class="contact-link">
-                        <div class="contact-icon">💬</div>
-                        <h3>WhatsApp</h3>
-                        <p>Direct Message</p>
-                        <p>Fast Response</p>
-                    </a>
-                </div>
-                
-                <div style="margin-top: 3rem;">
-                    <a href="https://instagram.com/jtfisherandco" target="_blank" class="cta-button">
-                        Shop Our Latest Collection on Instagram
-                    </a>
-                </div>
-                
-                <p style="margin-top: 2rem; color: #9b59b6;">
-                    📍 Serving the Philadelphia Area • Available at Local Gem Shows
-                </p>
+            <h2 class="section-title fade-in">Connect With Us</h2>
+            <div class="contact-links fade-in">
+                <a href="https://instagram.com/jtfisherandco" target="_blank" class="contact-link">📱 Instagram</a>
+                <a href="https://wa.me/message" target="_blank" class="contact-link">💬 WhatsApp</a>
+                <a href="https://instagram.com/jtfisherandco" target="_blank" class="contact-link">🛍️ Shop on Instagram</a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 JT Fisher & Co. All rights reserved. | Crystals • Gemstones • Spiritual Artistry</p>
+            <p>&copy; 2024 JT Fisher and Co. Website by <a href="#" target="_blank">Bayou Web Studios</a></p>
         </div>
     </footer>
 
@@ -479,56 +445,59 @@
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             });
         });
 
-        // Add some sparkle effects
-        function createSparkle() {
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add some sparkle effects on mouse move
+        document.addEventListener('mousemove', (e) => {
             const sparkle = document.createElement('div');
             sparkle.style.position = 'fixed';
-            sparkle.style.width = '4px';
-            sparkle.style.height = '4px';
-            sparkle.style.background = '#d4af37';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.width = '3px';
+            sparkle.style.height = '3px';
+            sparkle.style.background = Math.random() > 0.5 ? '#9b59b6' : '#d4af37';
             sparkle.style.borderRadius = '50%';
             sparkle.style.pointerEvents = 'none';
-            sparkle.style.zIndex = '9999';
-            sparkle.style.animation = 'sparkle 2s ease-out forwards';
-            
-            sparkle.style.left = Math.random() * window.innerWidth + 'px';
-            sparkle.style.top = Math.random() * window.innerHeight + 'px';
-            
+            sparkle.style.zIndex = '1000';
+            sparkle.style.opacity = '0.7';
             document.body.appendChild(sparkle);
-            
+
             setTimeout(() => {
-                sparkle.remove();
-            }, 2000);
-        }
-
-        // Add sparkle animation keyframes
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes sparkle {
-                0% {
-                    opacity: 1;
-                    transform: scale(0);
-                }
-                50% {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-                100% {
-                    opacity: 0;
-                    transform: scale(0);
-                }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Create sparkles periodically
-        setInterval(createSparkle, 3000);
+                sparkle.style.transition = 'all 1s ease-out';
+                sparkle.style.transform = 'translateY(-20px)';
+                sparkle.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(sparkle);
+                }, 1000);
+            }, 10);
+        });
     </script>
 </body>
 </html>
